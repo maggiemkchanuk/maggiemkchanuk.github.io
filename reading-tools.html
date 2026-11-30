@@ -44,13 +44,25 @@ html body main#page-top .literature-page-banner > img[src="maggie-chan-cafe.jpg"
 }
 </style>
 <style id="education-compact-typography-20261122">
-html body main#page-top :is(.cards,.catalog,.resource-list,.book-list) :is(h2,h3:where(:not(:has(> a)))){font-size:1.05rem!important;line-height:1.3!important;margin-bottom:.3rem!important}
+html body main#page-top :is(.cards,.catalog,.resource-list,.book-list) h2{font-size:1.05rem!important;line-height:1.3!important;margin-bottom:.3rem!important}
 html body main#page-top :is(.cards,.catalog,.resource-list,.book-list) :is(p,li,a){font-size:.91rem;line-height:1.45}
 html body main#page-top .cards article{padding:.7rem!important}
 </style>
 <style id="education-type-aligned-to-picturebook-list-20261122">
-/* Resource cards use the same compact typographic scale as the picturebook catalogue. */
-html body main#page-top section .cards article > h3:where(:not(:has(> a))){font-size:1rem!important;line-height:1.32!important;font-weight:650!important;margin:0 0 .2rem!important}
+/* Apply the catalogue title size to every resource card, including plain headings. */
+html body main#page-top > section .cards > article > h3,
+html body main#page-top > section .cards > article > .resource-book-copy > h3 {
+  font: 700 1.25rem/1.3 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  margin: 0 0 .2rem !important;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html body main#page-top > section .cards > article h3 > a {
+  font: inherit !important;
+  letter-spacing: inherit !important;
+}
 html body main#page-top section .cards article > p{font-size:.88rem!important;line-height:1.48!important;margin:.2rem 0!important}
 html body main#page-top section .cards article > a{font-size:.85rem!important;line-height:1.4!important}
 html body main#page-top section .cards article{padding:.7rem!important}

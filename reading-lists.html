@@ -1112,7 +1112,7 @@ function sortByPublicationYear() {
 sortByPublicationYear();
 
 const sections = [...document.querySelectorAll('main > section')].filter(s => s.querySelector('li.book-row'));
-const normalise = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+const normalise = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']s\b/gi, '').replace(/[’']/g, '');
 const searchableBooks = new Map(sections.flatMap(section => {
  const topic = section.querySelector('h2').textContent;
  return [...section.querySelectorAll('li.book-row')].map(book => {

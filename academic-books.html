@@ -588,7 +588,7 @@ for (const section of sections) {
   container.append(...books);
 }
 
-const normalise = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+const normalise = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']s\b/gi, '').replace(/[’']/g, '');
 function updateCatalogue() {
   const terms = normalise(filter.value).trim().split(/\s+/).filter(Boolean);
   let matches = 0;

@@ -512,7 +512,7 @@ html body main#page-top header:has(> .literature-page-banner) > p { text-align: 
 const filter = document.getElementById('filter-books');
 const count = document.getElementById('book-count');
 const sections = [...document.querySelectorAll('main > section.author-study, main > section.creator-directory-entry')];
-const normalise = text => (text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+const normalise = text => (text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']s\b/gi, '').replace(/[’']/g, '');
 function filterAuthorBooks() {
   const query = normalise(filter.value).trim().replace(/\s+/g, ' ');
   const terms = query.split(/\s+/).filter(Boolean);
@@ -522,7 +522,7 @@ function filterAuthorBooks() {
   for (const section of sections) {
     const author = section.querySelector('h2')?.textContent || '';
     const biography = [...section.querySelectorAll(':scope > p')].map(el => el.textContent).join(' ');
-    const authorMatches = terms.every(term => normalise(author + ' ' + biography).includes(term));
+    const authorMatches = terms.every(term => normalise(author).includes(term));
     let matches = 0;
     for (const book of section.querySelectorAll('li.book-row')) {
       const bookText = normalise(book.textContent);

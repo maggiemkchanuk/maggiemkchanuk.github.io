@@ -246,7 +246,7 @@ html body main#page-top section li.book-row { padding: .7rem; }
 const filter = document.getElementById('filter-books');
 const count = document.getElementById('book-count');
 const sections = [...document.querySelectorAll('main > section')];
-const normalise = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+const normalise = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']s\b/gi, '').replace(/[’']/g, '');
 function filterIllustratorBooks() {
   const query = normalise(filter.value).trim().replace(/\s+/g, ' ');
   const terms = query.split(/\s+/).filter(Boolean);
